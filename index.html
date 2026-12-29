@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteWise — 15-Second Grocery Label Compare &amp; 3-Bite Companion for Small Appetites</title>
+  <meta name="description" content="Compare grocery labels side-by-side in 15 seconds for protein-to-calorie efficiency (10:1), fiber, and sugar-alcohol awareness—plus 3-bite daily check-ins and a personal Safe Pantry List.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="preview-ribbon" id="previewRibbon" role="region" aria-label="Local preview status">
+    <div class="container preview-ribbon-inner">
+      <span class="ribbon-pill">PREVIEW MODE · ZERO NETWORK REQUESTS</span>
+      <span id="ribbonPlanLabel">Active Anchor: Plan A</span>
+      <span class="ribbon-links">
+        <span>Quick test:</span>
+        <a href="?plan=a&amp;utm_source=reddit&amp;utm_medium=organic&amp;utm_campaign=early_access">Plan A (Reddit)</a>
+        <span>·</span>
+        <a href="?plan=b&amp;utm_source=tiktok&amp;utm_medium=bio&amp;utm_campaign=early_access">Plan B (TikTok)</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">BW</span>
+        <span>BiteWise</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#why">Why BiteWise</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Early Pricing</a>
+        <a href="#references">Sources</a>
+        <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="waitlist">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            For iPhone · Built for Small Appetites on a GLP-1 Journey
+          </div>
+          <h1>Stop guessing in the grocery aisle. Compare two labels in 15 seconds.</h1>
+          <p class="hero-sub">
+            Standard food scanners do not know you are trying to hit daily protein and fiber goals in a few comfortable bites. Hold up two products side-by-side to check the 10:1 protein-to-calorie benchmark, flag sugar alcohols and inulin, log a 3-bite check-in, and save your weekly Safe Pantry List.
+          </p>
+
+          <ul class="hero-highlights">
+            <li><span class="check-dot" aria-hidden="true">✓</span>15s A vs B aisle compare</li>
+            <li><span class="check-dot" aria-hidden="true">✓</span>10:1 protein density &amp; GI trigger flags</li>
+            <li><span class="check-dot" aria-hidden="true">✓</span>Anti-calorie 3-bite check-in</li>
+            <li><span class="check-dot" aria-hidden="true">✓</span>Local-first Safe Pantry List</li>
+          </ul>
+
+          <div class="waitlist-card" aria-labelledby="waitlistHeading">
+            <div class="stepper-head">
+              <h2 class="stepper-title" id="waitlistHeading">Join the Early Access Waitlist</h2>
+              <div class="step-badges" aria-live="polite">
+                <span class="step-dot active" id="stepDot1">1</span>
+                <span class="step-dot" id="stepDot2">2</span>
+                <span id="stepLabel">Step 1 of 2</span>
+              </div>
+            </div>
+
+            <form id="waitlistForm" novalidate>
+              <input type="hidden" id="hiddenPlanVariant" name="planVariant" value="a">
+              <input type="hidden" id="hiddenUtmSource" name="utm_source" value="">
+              <input type="hidden" id="hiddenUtmMedium" name="utm_medium" value="">
+              <input type="hidden" id="hiddenUtmCampaign" name="utm_campaign" value="">
+
+              <!-- STEP 1: Email (optional) + Most Valued Features -->
+              <div class="form-step active" id="waitlistStep1">
+                <div class="field-group">
+                  <label class="field-label" for="waitlistEmail">
+                    Email address <span>(optional — only for iPhone TestFlight &amp; early-bird invite)</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="waitlistEmail"
+                    name="email"
+                    class="waitlist-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                  >
+                  <div class="field-error" id="emailError" role="alert">
+                    Please enter a valid email address (or leave it blank to submit anonymous feedback).
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label">Which features matter most to you? <span>(pick any)</span></div>
+                  <div class="check-grid" role="group" aria-label="Most valued features">
+                    <label class="check-chip">
+                      <input type="checkbox" name="features" value="15s A vs B Compare" checked>
+                      <span>15s A vs B Compare</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="features" value="3-Bite Check-in">
+                      <span>3-Bite Check-in</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="features" value="Safe Pantry List">
+                      <span>Safe Pantry List</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="features" value="GI Trigger Alerts">
+                      <span>GI Trigger Alerts</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn-primary" id="btnStepNext">
+                    Next: Store &amp; Plan Preferences →
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2: Grocery Stores + Pricing Anchor Preference -->
+              <div class="form-step" id="waitlistStep2">
+                <div class="field-group">
+                  <div class="field-label">Where do you shop for high-protein staples? <span>(pick any)</span></div>
+                  <div class="check-grid" role="group" aria-label="Regular grocery stores">
+                    <label class="check-chip">
+                      <input type="checkbox" name="stores" value="Costco">
+                      <span>Costco</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="stores" value="Trader Joe's">
+                      <span>Trader Joe's</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="stores" value="Target">
+                      <span>Target</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="stores" value="Walmart">
+                      <span>Walmart</span>
+                    </label>
+                    <label class="check-chip">
+                      <input type="checkbox" name="stores" value="Other">
+                      <span>Other</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label">Which launch plan fits you best? <span>(no charge today)</span></div>
+                  <div class="plan-radio-list" id="planRadioGroup" role="radiogroup" aria-label="Preferred launch plan"></div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn-secondary" id="btnStepBack">← Back</button>
+                  <button type="submit" class="btn-primary" id="btnSubmitWaitlist">
+                    Submit Early Access Request
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-meta" id="waitlistPrivacyNote">
+              Privacy-first early access: zero cookies, zero third-party tracking scripts.
+            </div>
+            <div class="form-feedback" id="waitlistFeedback" role="status" aria-live="polite"></div>
+            <details class="payload-preview" id="payloadPreviewBox" open>
+              <summary>Preview Mode Receipt · Simulated JSON Payload (No Network Request Sent)</summary>
+              <pre id="payloadPreviewCode"></pre>
+            </details>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 3-SCREEN IPHONE DEMO -->
+        <div class="phone-stage" aria-label="Interactive iPhone App Demo">
+          <div class="mockup-tabs" role="tablist" aria-label="Interactive app screens">
+            <button type="button" class="mockup-tab active" data-tab="verdict" role="tab" aria-selected="true">1. Scan Verdict</button>
+            <button type="button" class="mockup-tab" data-tab="compare" role="tab" aria-selected="false">2. 15s A vs B PK</button>
+            <button type="button" class="mockup-tab" data-tab="safelist" role="tab" aria-selected="false">3. 3-Bite &amp; Safe List</button>
+          </div>
+
+          <div class="iphone-bezel">
+            <div class="iphone-screen">
+              <div class="ios-status">
+                <span>9:41</span>
+                <div class="dynamic-notch" aria-hidden="true"></div>
+                <span>5G · 94%</span>
+              </div>
+
+              <div class="screen-body">
+                <!-- SCREEN 1: SCAN VERDICT -->
+                <div class="screen-panel active" id="panel-verdict" role="tabpanel">
+                  <div class="screen-header">
+                    <h3 class="screen-title">Scan Verdict</h3>
+                    <div class="sample-switcher" role="group" aria-label="Switch sample nutrition label">
+                      <button type="button" class="sample-btn active" data-sample="shake">Shake</button>
+                      <button type="button" class="sample-btn" data-sample="yogurt">Yogurt</button>
+                      <button type="button" class="sample-btn" data-sample="bar">Caution Bar</button>
+                    </div>
+                  </div>
+
+                  <div class="app-card">
+                    <span class="example-tag">Illustrative Nutrition Label Example</span>
+                    <div class="verdict-top">
+                      <div>
+                        <div class="product-brand" id="vBrand">SAMPLE · PROTEIN SHAKE</div>
+                        <div class="product-name" id="vName">Ultra-Filtered Vanilla Protein Shake</div>
+                        <div class="serving-meta" id="vServing">1 bottle (340 mL) · 150 kcal · Barcode Match</div>
+                      </div>
+                      <div class="score-badge good" id="vBadge">
+                        <span class="score-num" id="vScore">93</span>
+                        <span class="score-tag" id="vTag">Great</span>
+                      </div>
+                    </div>
+
+                    <div class="ratio-banner good" id="vRatioBanner">
+                      <span id="vRatioText">20.0g protein / 100 kcal</span>
+                      <span id="vRatioStatus">Meets 10:1 Goal</span>
+                    </div>
+
+                    <div class="macro-grid">
+                      <div class="macro-box">
+                        <span class="macro-val" id="vProtein">30g</span>
+                        <span class="macro-lbl">Protein</span>
+                      </div>
+                      <div class="macro-box">
+                        <span class="macro-val" id="vFat">2.5g</span>
+                        <span class="macro-lbl">Total Fat</span>
+                      </div>
+                      <div class="macro-box">
+                        <span class="macro-val" id="vFiber">1g</span>
+                        <span class="macro-lbl">Fiber</span>
+                      </div>
+                      <div class="macro-box">
+                        <span class="macro-val" id="vSugar">0g</span>
+                        <span class="macro-lbl">Added Sugar</span>
+                      </div>
+                    </div>
+
+                    <div class="flag-list" id="vFlags"></div>
+
+                    <div class="phone-btn-row">
+                      <button type="button" class="p-btn" id="btnGoCompare">15s A vs B PK</button>
+                      <button type="button" class="p-btn primary" id="btnSaveVerdict">+ Add Safe Pantry</button>
+                    </div>
+                  </div>
+
+                  <div class="app-card" style="font-size:0.72rem; color:var(--muted);">
+                    <strong style="color:var(--ink);">10:1 Benchmark + Gentle-Stomach Check:</strong>
+                    Highlights protein per 100 kcal, fat load, dietary fiber, and common sugar alcohols (maltitol/sorbitol) or chicory root inulin. General nutrition info only.
+                  </div>
+                </div>
+
+                <!-- SCREEN 2: 15S A VS B PK -->
+                <div class="screen-panel" id="panel-compare" role="tabpanel">
+                  <div class="screen-header">
+                    <h3 class="screen-title">15s A vs B PK</h3>
+                    <div class="sample-switcher" role="group" aria-label="Switch grocery comparison pair">
+                      <button type="button" class="pair-btn active" data-pair="shakes">Shakes</button>
+                      <button type="button" class="pair-btn" data-pair="bars">Protein Bars</button>
+                    </div>
+                  </div>
+
+                  <div id="compareBody"></div>
+                </div>
+
+                <!-- SCREEN 3: 3-BITE CHECK-IN & SAFE PANTRY LIST -->
+                <div class="screen-panel" id="panel-safelist" role="tabpanel">
+                  <div class="screen-header">
+                    <h3 class="screen-title">3-Bite &amp; Safe Pantry</h3>
+                    <span style="font-size:0.68rem; color:var(--muted);">Zero calorie counting</span>
+                  </div>
+
+                  <div class="app-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="font-size:0.76rem; font-weight:800;">Today's 3-Bite Check-in</span>
+                      <span style="font-size:0.66rem; color:var(--brand-dark); font-weight:700;">Tap − / + to log</span>
+                    </div>
+                    <div class="rings-grid">
+                      <div class="ring-card">
+                        <div class="ring-wrap">
+                          <svg class="ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle class="ring-track" cx="32" cy="32" r="25"></circle>
+                            <circle class="ring-progress" id="ring-protein" cx="32" cy="32" r="25" stroke-dasharray="157.08" stroke-dashoffset="78.54"></circle>
+                          </svg>
+                          <div class="ring-center" id="bite-protein">2/4</div>
+                        </div>
+                        <div class="ring-label">Protein</div>
+                        <div class="ring-controls">
+                          <button type="button" class="ring-btn" data-bite="protein" data-delta="-1" aria-label="Decrease protein check-in">−</button>
+                          <button type="button" class="ring-btn" data-bite="protein" data-delta="1" aria-label="Increase protein check-in">+</button>
+                        </div>
+                      </div>
+
+                      <div class="ring-card">
+                        <div class="ring-wrap">
+                          <svg class="ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle class="ring-track" cx="32" cy="32" r="25"></circle>
+                            <circle class="ring-progress fiber" id="ring-fiber" cx="32" cy="32" r="25" stroke-dasharray="157.08" stroke-dashoffset="104.72"></circle>
+                          </svg>
+                          <div class="ring-center" id="bite-fiber">1/3</div>
+                        </div>
+                        <div class="ring-label">Fiber</div>
+                        <div class="ring-controls">
+                          <button type="button" class="ring-btn" data-bite="fiber" data-delta="-1" aria-label="Decrease fiber check-in">−</button>
+                          <button type="button" class="ring-btn" data-bite="fiber" data-delta="1" aria-label="Increase fiber check-in">+</button>
+                        </div>
+                      </div>
+
+                      <div class="ring-card">
+                        <div class="ring-wrap">
+                          <svg class="ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle class="ring-track" cx="32" cy="32" r="25"></circle>
+                            <circle class="ring-progress electrolytes" id="ring-electrolytes" cx="32" cy="32" r="25" stroke-dasharray="157.08" stroke-dashoffset="62.83"></circle>
+                          </svg>
+                          <div class="ring-center" id="bite-electrolytes">3/5</div>
+                        </div>
+                        <div class="ring-label">Electrolytes</div>
+                        <div class="ring-controls">
+                          <button type="button" class="ring-btn" data-bite="electrolytes" data-delta="-1" aria-label="Decrease electrolytes check-in">−</button>
+                          <button type="button" class="ring-btn" data-bite="electrolytes" data-delta="1" aria-label="Increase electrolytes check-in">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="app-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="font-size:0.76rem; font-weight:800;">Weekly Safe Pantry List (<span id="safeCount">3</span>)</span>
+                      <span style="font-size:0.65rem; color:var(--brand-dark); font-weight:700;">On-device</span>
+                    </div>
+                    <div class="filter-row" id="phaseFilters" role="group" aria-label="Filter Safe Pantry by weekly phase">
+                      <button type="button" class="filter-chip active" data-phase="All">All</button>
+                      <button type="button" class="filter-chip" data-phase="Wk 1-2 Sensitive">Wk 1–2 Sensitive</button>
+                      <button type="button" class="filter-chip" data-phase="Wk 3+ Steady">Wk 3+ Steady</button>
+                      <button type="button" class="filter-chip" data-phase="Bulk Staples">Bulk Staples</button>
+                    </div>
+                    <div id="safeListContainer"></div>
+                  </div>
+
+                  <div class="app-card">
+                    <div style="font-size:0.74rem; font-weight:800; margin-bottom:4px;">Quick-Add Gentler Swaps (Examples)</div>
+                    <div id="quickAddContainer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ios-tabbar" role="navigation" aria-label="Phone bottom tab bar">
+                <button type="button" class="ios-tab-item active" data-tab="verdict">Scan</button>
+                <button type="button" class="ios-tab-item" data-tab="compare">A vs B PK</button>
+                <button type="button" class="ios-tab-item" data-tab="safelist">3-Bite &amp; List</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="prototype-note">
+            Interactive demo: switch screens, compare US grocery examples, adjust 3-Bite progress rings, or add and remove Safe Pantry staples. All labels shown are illustrative sample examples.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why general food scanners miss the mark when your appetite shrinks</h2>
+          <p>Ordinary additive apps score snacks for average portions—not for reaching daily protein and fiber goals in a few gentle bites.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-kicker">01 · 10:1 Protein Ratio</span>
+            <h3>Protein-per-bite matters more than generic clean scores</h3>
+            <p>When half a cup fills you up, a snack with 2g of protein leaves you short on daily protein goals. BiteWise puts the 10g protein per 100 kcal benchmark front and center.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">02 · GI Trigger Awareness</span>
+            <h3>Spot sugar alcohols &amp; chicory root before checkout</h3>
+            <p>Maltitol, high-dose inulin, and heavy saturated fats can turn a $28 bulk box into a rough evening. Review common stomach-upsetting ingredients clearly before you buy.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">03 · Anti-Calorie Routine</span>
+            <h3>A 3-bite check-in—not a 20-field food diary</h3>
+            <p>Skip tedious gram-by-gram calorie logging. Tap simple rings for protein, fiber, and electrolytes, and save foods that sit well in your weekly Safe Pantry List.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>From aisle hesitation to a confident cart in 3 steps</h2>
+          <p>Local-first privacy: no mandatory cloud account required, and your personal Safe Pantry List stays on your iPhone.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-kicker">Step 1 · Scan or Snap</span>
+            <h3>Read any barcode or Nutrition Facts label</h3>
+            <p>Fast barcode lookup backed by public nutrition data—plus quick label photo reading for Costco, Trader Joe's, and brand-new store exclusives.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Step 2 · 15s A vs B PK</span>
+            <h3>Compare two options side-by-side on one screen</h3>
+            <p>Put two shakes, yogurts, or protein bars head-to-head on protein efficiency, dietary fiber, added sugar, fat load, and sugar-alcohol or inulin flags.</p>
+          </article>
+          <article class="card">
+            <span class="card-kicker">Step 3 · Keep What Sits Well</span>
+            <h3>Organize by week &amp; tap 3-Bite check-ins</h3>
+            <p>Save gentle staples under low-appetite or steady-week lists for stress-free re-shopping, and tap once to log protein, fiber, and hydration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple Founding Member Pricing</h2>
+          <p id="pricingSubtitle">One wrong box of protein bars costs $25+. Start free with 5 monthly scans and 10 Safe Pantry slots—no credit card needed today.</p>
+        </div>
+
+        <div class="pricing-variant-note" id="pricingVariantNote"></div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="card-kicker">Flexible Monthly</span>
+              <h3 id="priceMonthlyName">Monthly Pass</h3>
+              <div class="price-big">
+                <span id="priceMonthlyAmount" style="font-size:inherit; font-weight:inherit; color:inherit;">$4.99</span>
+                <span id="priceMonthlyPeriod">/ month</span>
+              </div>
+              <p class="price-sub" id="priceMonthlySub">Flexible month-to-month · Cancel anytime in iOS Settings</p>
+              <ul class="price-list">
+                <li>✓ Unlimited barcode &amp; label photo scans</li>
+                <li>✓ Unlimited 15s A vs B side-by-side comparisons</li>
+                <li>✓ Unlimited weekly Safe Pantry List slots</li>
+                <li>✓ Full 3-Bite protein, fiber &amp; electrolytes tracker</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-outline pricing-cta" id="btnChooseMonthly" data-tier="monthly">
+              Select Monthly Interest
+            </button>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="save-tag" id="priceAnnualBadge">Founding Rate · Save 50%</span>
+              <h3 id="priceAnnualName">Annual Founding Pass</h3>
+              <div class="price-big">
+                <span id="priceAnnualAmount" style="font-size:inherit; font-weight:inherit; color:inherit;">$29.99</span>
+                <span id="priceAnnualPeriod">/ year</span>
+              </div>
+              <p class="price-sub" id="priceAnnualSub">Just $2.50/month · Includes 7-day free trial at launch</p>
+              <ul class="price-list">
+                <li>✓ Everything in Monthly Pass</li>
+                <li>✓ Lock in Founding Member annual pricing</li>
+                <li>✓ Early iPhone TestFlight beta invite</li>
+                <li>✓ Vote on Costco &amp; Trader Joe's staple library updates</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary pricing-cta" id="btnChooseAnnual" data-tier="annual" style="width:100%;">
+              Lock Founding Annual Interest
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-feedback" id="pricingFeedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="references">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>General Nutrition Information Only — Not Medical Advice:</strong>
+        BiteWise is a consumer wellness and grocery nutrition label comparison tool designed solely to help users read publicly available Nutrition Facts panels and ingredient lists. It is <strong>not</strong> a medical device and is not intended to diagnose, treat, cure, or prevent any disease, nor does it provide medical advice, clinical diagnosis, prescription guidance, or medication dosing recommendations. Nutritional scores reflect general macronutrient density and common ingredient sensitivities, not personalized clinical care. Always consult a qualified physician, obesity medicine specialist, or registered dietitian regarding your individual health needs and nutrition plan.
+      </div>
+
+      <div class="citations-box">
+        <h2 class="citations-title">Public Nutrition Reference Frameworks &amp; Sources</h2>
+        <ul class="citations-grid">
+          <li>
+            <a href="https://www.dietaryguidelines.gov/" target="_blank" rel="noopener noreferrer">USDA &amp; HHS — Dietary Guidelines for Americans</a>
+            (Foundational protein, fiber, and added sugar reference framework)
+          </li>
+          <li>
+            <a href="https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label" target="_blank" rel="noopener noreferrer">U.S. FDA — How to Understand and Use the Nutrition Facts Label</a>
+            (Official Nutrition Facts serving and daily value guide)
+          </li>
+          <li>
+            <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>
+            (Public U.S. packaged food nutrient database)
+          </li>
+          <li>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40450457/" target="_blank" rel="noopener noreferrer">Joint Clinical Advisory (ACLM / ASN / OMA / TOS, 2025 · PubMed)</a>
+            — <em>Nutritional priorities to support GLP-1 therapy for obesity</em>
+            (<a href="https://doi.org/10.1016/j.ajcnut.2025.04.023" target="_blank" rel="noopener noreferrer">AJCN DOI</a>)
+          </li>
+          <li>
+            <a href="https://obesitymedicine.org/blog/preserving-nutrition-during-glp-1-treatment/" target="_blank" rel="noopener noreferrer">Obesity Medicine Association (OMA)</a>
+            — Preserving nutrition during GLP-1 weight management
+          </li>
+          <li>
+            <a href="https://www.niddk.nih.gov/health-information/weight-management" target="_blank" rel="noopener noreferrer">NIH / NIDDK — Weight Management Health Information</a>
+            (Public federal nutrition and weight guidance)
+          </li>
+          <li>
+            <a href="https://medlineplus.gov/nutrition.html" target="_blank" rel="noopener noreferrer">NIH MedlinePlus — Nutrition</a>
+            (National Library of Medicine consumer nutrition resources)
+          </li>
+          <li>
+            <a href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/fiber/art-20046238" target="_blank" rel="noopener noreferrer">Mayo Clinic — Dietary Fiber Reference</a>
+            (Public overview of soluble and insoluble fiber sources)
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 BiteWise · Consumer Grocery Nutrition Companion (Early Access Waitlist)</span>
+        <span>Zero Cookies · Zero Third-Party Trackers · Local-First Design</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
