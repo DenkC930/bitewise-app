@@ -204,6 +204,10 @@ a:hover {
   align-items: start;
 }
 
+.hero-grid > * {
+  min-width: 0;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -609,6 +613,7 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
 }
 
 .mockup-tabs {
@@ -1149,10 +1154,9 @@ h1 {
 
 .filter-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
-  overflow-x: auto;
   margin: 8px 0;
-  padding-bottom: 2px;
 }
 
 .filter-chip {
@@ -1181,6 +1185,10 @@ h1 {
   gap: 8px;
   padding: 8px 0;
   border-bottom: 1px solid var(--surface-soft);
+}
+
+.list-item > div:first-child {
+  min-width: 0;
 }
 
 .list-item:last-child {
