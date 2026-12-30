@@ -782,8 +782,7 @@
     var chosenRadio = document.querySelector('input[name="preferredPlan"]:checked');
     var preferredPlan = chosenRadio ? chosenRadio.value : selectedPlanLabel;
 
-    return {
-      email: emailValue || null,
+    var payload = {
       favoriteStores: collectCheckedValues("stores"),
       valuedFeatures: collectCheckedValues("features"),
       preferredPlan: preferredPlan,
@@ -794,6 +793,12 @@
       utm_campaign: utmData.utm_campaign || "none",
       submittedAt: new Date().toISOString()
     };
+
+    if (emailValue) {
+      payload.email = emailValue;
+    }
+
+    return payload;
   }
 
   function renderFeedback(type, message, showRetry) {
@@ -877,17 +882,38 @@
       body: JSON.stringify(payload)
     })
       .then(function (response) {
-        if (!response.ok) {
-          throw new Error("Server responded with HTTP " + response.status);
-        }
-        renderFeedback(
-          "ok",
-          "You are on the list! Thanks for sharing your grocery preferences" +
-            (payload.email ? " — we will email " + payload.email + " when TestFlight opens." : "."),
-          false
-        );
-        document.getElementById("waitlistEmail").value = "";
-        showToast("Early access request submitted!");
+        return response
+          .json()
+          .catch(function () {
+            return null;
+          })
+          .then(function (data) {
+            var errorMessages = [];
+            if (data && Array.isArray(data.errors)) {
+              data.errors.forEach(function (item) {
+                if (item && typeof item.message === "string" && item.message.trim()) {
+                  errorMessages.push(item.message.trim());
+                }
+              });
+            }
+            if (!response.ok || errorMessages.length > 0) {
+              var detail =
+                errorMessages.length > 0
+                  ? errorMessages.join("; ")
+                  : data && typeof data.error === "string" && data.error.trim()
+                  ? data.error.trim()
+                  : "Server responded with HTTP " + response.status;
+              throw new Error(detail);
+            }
+            renderFeedback(
+              "ok",
+              "You are on the list! Thanks for sharing your grocery preferences" +
+                (payload.email ? " — we will email " + payload.email + " when TestFlight opens." : "."),
+              false
+            );
+            document.getElementById("waitlistEmail").value = "";
+            showToast("Early access request submitted!");
+          });
       })
       .catch(function (err) {
         renderFeedback(

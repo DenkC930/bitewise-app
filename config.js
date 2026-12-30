@@ -10,8 +10,8 @@
  * - utm_source, utm_medium, utm_campaign
  */
 window.BITEWISE_CONFIG = {
-  mode: "preview",
-  waitlistEndpoint: "",
+  mode: "live",
+  waitlistEndpoint: "https://formspree.io/f/moewrona",
   defaultPlanVariant: "a",
 
   pricingVariants: {
